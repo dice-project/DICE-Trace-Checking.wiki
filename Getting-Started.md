@@ -25,3 +25,53 @@ Example of log files, of the trace checking and log lines descriptors can be fou
 * [tc.json](https://github.com/dice-project/DICE-Trace-Checking/blob/master/examples/tc.json)
 * [re.json](https://github.com/dice-project/DICE-Trace-Checking/blob/master/examples/re.json)
 
+### Log generator
+This component builds synthesized log traces to validate **dicetract.py**. **genlog.py** reads a json file of the form:
+
+```json
+{
+	"boltA" : 
+		[
+			"bolt",
+			{
+				"Thread-1" : "emit",
+				"Thread-3" : "emit"
+			}
+		],
+	"spoutB" : 
+		[
+			"spout",
+			{
+				"Thread-2" : "emit",
+				"Thread-5" : "emit"
+			}
+		],
+    ...
+}
+```
+where the set of components, whose events will occur in the log file produced by **genlog.py**, is specified through a key-valued pair of the form "component_name": [descriptor]. For each component name (e.g., "boltA") the user specifies in the descriptor the list of threads where it is executed.
+
+To run **genlog.py**, execute the following command in the command line:
+
+```
+python genlog.py 
+	-nodes <descriptor>.json 
+    -time 0 
+    -sigma 1.0 
+    -mean 0.0 
+    -n 1000 
+    -seed 71 
+    -delta 300 
+    -out w2.log
+```
+where *mean* and *sigma* define the mean value and the standard deviation to use for generating the timestamps in the log trace. Parameter *n* is the number of log lines, *seed* is the random seed, *delta* is the delay between any two events in the traces and *out* is the name of the final log file.
+
+Following command is an example of **genlog.py** invocation with the descriptor called log2.json.
+```
+python genlog.py -nodes log2.json -time 0 -sigma 1.0 -mean 0.0 -n 1000 -seed 71 -delta 300 -out w2.log
+```
+
+Log descriptors can be found at:
+* [log1.json](https://github.com/dice-project/DICE-Trace-Checking/blob/master/utils/log_generator/log1.json)
+* [log2.json](https://github.com/dice-project/DICE-Trace-Checking/blob/master/utils/log_generator/log2.json)
+* [log3.json](https://github.com/dice-project/DICE-Trace-Checking/blob/master/utils/log_generator/log3.json)
