@@ -5,6 +5,9 @@ DICE-TraCT has a Client-Server architecture: the client is distributed as Eclips
 The client component is already installed in the DICE IDE, therefore no installation step is required.
 #### <a name="inst-client-standalone">Standalone Installation (Eclipse Neon)</a>
 On an [Eclipse Neon](https://projects.eclipse.org/releases/neon) instance with [Papyrus](http://www.eclipse.org/papyrus/download.html) installed, from the menu bar, select `Help -> Install New Software...` and use <http://dice-project.github.io/DICE-Trace-Checking/updates> to install the DICE-Trace-Checking plugin.
-### <a name="inst-server">Server (multi-container Docker application)</a>
-Clone the [DICE-Trace-Checking](https://github.com/dice-project/DICE-Trace-Checking) repository. Create and activate a virtual environment with virtualenv and install the required package via pip. Then, from the [dicetract](https://github.com/dice-project/DICE-Trace-Checking/tree/master/dicetract) directory, simply run `python dicetractservice.py`.
-
+### <a name="inst-server">Server (Python web-application)</a>
+*  Clone the [DICE-Trace-Checking](https://github.com/dice-project/DICE-Trace-Checking) repository. 
+*  From the main directory, build the Docker image
+`docker build -t dice-tract .`
+*  Run the Docker container
+`docker run --rm --name dice-tract1 -p 5050:5050 dice-tract-server`
