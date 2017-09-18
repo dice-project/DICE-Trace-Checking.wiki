@@ -9,7 +9,7 @@ On an [Eclipse Neon](https://projects.eclipse.org/releases/neon) instance with [
 *  Clone the [DICE-Trace-Checking](https://github.com/dice-project/DICE-Trace-Checking) repository. 
 *  From the main directory, build the Docker image:
 
-    `docker build -t dice-tract .`
+    `docker build -t dice-tract-server .`
 *  Run the Docker container:
 
     `docker run --rm --name dice-tract1 -p 5050:5050 dice-tract-server`
