@@ -1,15 +1,8 @@
-- DICE-TraCT is implemented in Python 2.7 and requires the following Python libraries: 
-    - sys
-    - os
-    - logging
-    - json
-    - abc
-    - re
-    - subprocess
-    - heapq
+### D-VerT Server:
+* [Docker](https://docs.docker.com/engine/installation/)
 
-- Soloist trace-checker [link](https://bitbucket.org/krle/mtlmapreduce/)
+### D-VerT Client (Standalone mode):
+* [Eclipse Neon](https://projects.eclipse.org/releases/neon)
+* [Papyrus](http://www.eclipse.org/papyrus/download.html)
+* [DICE Profiles](https://github.com/dice-project/DICE-Profiles/wiki/Installation)
 
-- Apache Spark 1.6.2 (local deployment), [link](http://spark.apache.org/downloads.html)
-
-- Java runtime environment (1.7 or newer)
